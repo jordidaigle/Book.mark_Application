@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book.mark</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1 class="page-title">📚 My Library</h1>
+    </header>
+
+    <div class="table-wrapper">
+      <table class="book-table" id="bookTable">
+        <thead>
+          <tr>
+            <th class="col-cover"></th>
+            <th class="col-title">Title</th>
+            <th class="col-author">Author</th>
+            <th class="col-genre">Genre</th>
+            <th class="col-status">Status</th>
+            <th class="col-progress">Progress</th>
+            <th class="col-rating">Rating</th>
+            <th class="col-delete"></th>
+          </tr>
+        </thead>
+        <tbody id="bookBody"></tbody>
+      </table>
+
+      <button class="add-row-btn" id="addRowBtn">+ New</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-cover-section">
+        <div class="modal-cover" id="modalCover">
+          <span>No Cover</span>
+          <input type="file" id="coverInput" accept="image/*" hidden />
+          <button class="cover-upload-btn" id="coverUploadBtn">Change Cover</button>
+        </div>
+      </div>
+      <div class="modal-fields">
+        <div class="modal-field">
+          <label>Title</label>
+          <input type="text" id="mTitle" placeholder="Book title" />
+        </div>
+        <div class="modal-field">
+          <label>Author</label>
+          <input type="text" id="mAuthor" placeholder="Author name" />
+        </div>
+        <div class="modal-field">
+          <label>Genre</label>
+          <input type="text" id="mGenre" placeholder="e.g. Fiction, Science" />
+        </div>
+        <div class="modal-field">
+          <label>Status</label>
+          <select id="mStatus">
+            <option value="not_started">Not Started</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="shelved">Shelved</option>
+          </select>
+        </div>
+        <div class="modal-field modal-field-row">
+          <div>
+            <label>Pages Read</label>
+            <input type="number" id="mPagesRead" placeholder="0" min="0" />
+          </div>
+          <div>
+            <label>Total Pages</label>
+            <input type="number" id="mTotalPages" placeholder="0" min="0" />
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Rating</label>
+          <div class="star-picker" id="starPicker">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Description</label>
+          <textarea id="mDescription" placeholder="Notes or summary..." rows="4"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-save" id="modalSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
